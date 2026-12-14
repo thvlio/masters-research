@@ -18,7 +18,7 @@ from config import Config as c
 def load_subjects(
             subjects_path: str | Path = c.SUBJECTS_PATH
         ):
-    return pd.read_csv(subjects_path)
+    return pd.read_csv(subjects_path, index_col='subject_id')
 
 
 def load_points(
@@ -308,39 +308,39 @@ def calc_indices(
 
     s_indices = pd.Series({
         # ppg
-        'ppg.a_s': a_s,
-        'ppg.a_d': a_d,
-        'ppg.t_pw': t_pw,
-        'ppg.ai': ai,
+        'ppg.ppg.a_s': a_s,
+        'ppg.ppg.a_d': a_d,
+        'ppg.ppg.t_pw': t_pw,
+        'ppg.ppg.ai': ai,
         # vpg
-        'vpg.t_dt': t_dt,
-        'vpg.t_ct': t_ct,
+        'ppg.vpg.t_dt': t_dt,
+        'ppg.vpg.t_ct': t_ct,
         # apg
-        'apg.r_b_a': r_b_a,
-        'apg.r_c_a': r_c_a,
-        'apg.r_d_a': r_d_a,
-        'apg.r_e_a': r_e_a,
-        'apg.r_b_c_d_e_a': r_b_c_d_e_a,
-        'apg.r_b_e_a': r_b_e_a,
-        'apg.r_b_c_d_a': r_b_c_d_a
+        'ppg.apg.r_b_a': r_b_a,
+        'ppg.apg.r_c_a': r_c_a,
+        'ppg.apg.r_d_a': r_d_a,
+        'ppg.apg.r_e_a': r_e_a,
+        'ppg.apg.r_b_c_d_e_a': r_b_c_d_e_a,
+        'ppg.apg.r_b_e_a': r_b_e_a,
+        'ppg.apg.r_b_c_d_a': r_b_c_d_a
     })
 
     if return_all:
         s_others = pd.Series({
             # ppg
-            'ppg.t_on': t_on,
-            'ppg.s_z': s_z,
-            'ppg.t_sp': t_sp,
-            'ppg.t_dp': t_dp,
-            'ppg.s_50': s_50,
-            'ppg.t_50_rise': t_50_rise,
-            'ppg.t_50_fall': t_50_fall,
+            'ppg.ppg.t_on': t_on,
+            'ppg.ppg.s_z': s_z,
+            'ppg.ppg.t_sp': t_sp,
+            'ppg.ppg.t_dp': t_dp,
+            'ppg.ppg.s_50': s_50,
+            'ppg.ppg.t_50_rise': t_50_rise,
+            'ppg.ppg.t_50_fall': t_50_fall,
             # apg
-            'apg.s_a': s_a,
-            'apg.s_b': s_b,
-            'apg.s_c': s_c,
-            'apg.s_d': s_d,
-            'apg.s_e': s_e
+            'ppg.apg.s_a': s_a,
+            'ppg.apg.s_b': s_b,
+            'ppg.apg.s_c': s_c,
+            'ppg.apg.s_d': s_d,
+            'ppg.apg.s_e': s_e
         })
         s_indices = pd.concat([s_indices, s_others])
 
