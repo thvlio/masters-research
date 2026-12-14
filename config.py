@@ -21,6 +21,8 @@ class Config:
 
     PYPPG_DIR = DATA_DIR / 'pyppg'
 
+    EDR_DIR = DATA_DIR / 'edr'
+
     PYPPG_TEMP_DIR = PYPPG_DIR / 'temp'
 
     SUBJECTS_PATH = CSV_DIR / 'subjects.csv'
@@ -28,6 +30,10 @@ class Config:
     SAMPLES_PATH = CSV_DIR / 'samples.csv'
 
     POINTS_PATH = CSV_DIR / 'points.csv'
+
+    WAVEFORMS_PATH = CSV_DIR / 'waveforms.csv'
+
+    FEATURES_PATH = CSV_DIR / 'features.csv'
 
     # signals
 
@@ -40,3 +46,5 @@ class Config:
     NUM_SELECTED_CYCLES = 30
 
     NUM_DISCARDED_EDGE_CYCLES = 2
+
+    # training
